@@ -1,6 +1,6 @@
 #!/bin/bash
 
-ami_id="0055977a6e828a4f4"
+ami_id="ami-0055977a6e828a4f4"
 security_group="sg-0b1666e5bae5eb222"
 
 
