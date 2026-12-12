@@ -28,7 +28,7 @@ aws route53 change-resource-record-sets \
             {
                 "Action": "UPSERT",
                 "ResourceRecordSet": {
-                    "Name": "'"$RECORD"'",
+                    "Name": "'"$Record"'",
                     "Type": "A",
                     "TTL": 300,
                     "ResourceRecords": [
