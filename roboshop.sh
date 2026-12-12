@@ -19,21 +19,26 @@ do
 
     echo "$instance:: $ip"
 
-    aws route53 change-resource-record-sets \
-    --hosted-zone-id $zoneid \
-     --change-batch '
-  {
-    "Comment": "Updating record set"
-    ,"Changes": [{
-      "Action"              : "UPSERT"
-      ,"ResourceRecordSet"  : {
-        "Name"              : "'$RECORD'"
-        ,"Type"             : "A"
-        ,"TTL"              : 1
-        ,"ResourceRecords"  : [{
-            "Value"         : "'$IP'"
-        }]
-      }
-    }]
-  }
+   
+aws route53 change-resource-record-sets \
+    --hosted-zone-id "$zoneid" \
+    --change-batch '{
+        "Comment": "Updating record set",
+        "Changes": [
+            {
+                "Action": "UPSERT",
+                "ResourceRecordSet": {
+                    "Name": "'"$RECORD"'",
+                    "Type": "A",
+                    "TTL": 300,
+                    "ResourceRecords": [
+                        {
+                            "Value": "'"$IP"'"
+                        }
+                    ]
+                }
+            }
+        ]
+    }'
+
 done
