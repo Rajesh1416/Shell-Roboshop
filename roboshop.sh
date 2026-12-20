@@ -31,7 +31,7 @@ aws route53 change-resource-record-sets \
                     "Name": "'"$Record"'",
                     "Type": "A",
                     "TTL": 1,
-                    "ResourceRecords": [
+              1      "ResourceRecords": [
                         {
                             "Value": "'"$ip"'"
                         }
