@@ -26,8 +26,8 @@ cd /root/Shell-Roboshop/
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
-dnf install mongodb-org -y  &>>$logpath
-Validate $? "Installing mongodb"
+dnf install mongodb-org -y &>>$logpath
+validate $? "Installing mongodb"
 
 systemctl enable mongod &>>$logpath
 systemctl start mongod &>>$logpath
