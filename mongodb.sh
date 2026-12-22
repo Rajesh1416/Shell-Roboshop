@@ -25,7 +25,7 @@ validate(){
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
-dnf install mongodb -y &>>$practice.log
+dnf install mongod -y &>>$practice.log
 Validate $? "Installing mongodb"
 
 systemctl enable mongod &>>$practice.log
