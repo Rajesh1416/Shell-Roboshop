@@ -3,7 +3,7 @@ R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
-
+scriptdir=$PWD
 cd /var/log
 touch practice.log
 logpath="/var/log/practice.log"
@@ -33,10 +33,16 @@ validate $? "enable nodejs 20"
 dnf install nodejs -y &>>$logpath
 validate $? "install nodejs"
 
-useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$logpath
-validate $? "creating user"
 
-mkdir /app
+id roboshop
+
+if [ $? -eq 0 ];then
+    useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$logpath
+    validate $? "creating user"
+else
+    echo "user already exists"
+
+mkdir -p /app
 validate $? "creating app path"
 
 curl -o /tmp/catalogue.zip https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip &>>$logpath
@@ -48,11 +54,11 @@ unzip /tmp/catalogue.zip &>>$logpath
 validate $? "code unzip"
 
 cd /app 
-npm install 
+npm install &>>$logpath
 validate $? "Install dependencies"
 
-cd /root/Shell-Roboshop/
-cp catalogue.service /etc/systemd/system/catalogue.service
+
+cp $scriptdir/catalogue.service /etc/systemd/system/catalogue.service
 
 systemctl daemon-reload &>>$logpath
 validate $? "daemon reload"
@@ -63,7 +69,9 @@ validate $? "enable catalogue"
 systemctl start catalogue &>>$logpath
 validate $? "start catalogue"
 
+cp $scriptdir/mongo.repo /etc/yum.repos.d/mongo.repo
 dnf install mongodb-mongosh -y
 validate $? "install mongodb"
+
 
 mongosh --host rrmongo.batmanreturns.online </app/db/master-data.js
