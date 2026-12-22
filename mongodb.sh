@@ -21,8 +21,8 @@ validate(){
         echo -e  "$2 is $G success $N "| tee -a $practice.log
     fi
 }
-
-cp mongo.repo /etc/yum.repos.d/
+cd /root/Shell-Roboshop/
+cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
 dnf install mongod -y &>>$practice.log
