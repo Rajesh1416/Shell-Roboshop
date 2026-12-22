@@ -15,21 +15,22 @@ if [ $userid -ne 0 ]; then
 fi
 
 validate(){
-    if [ $1 -eq 0 ]; then
-        echo -e "$2 is $R failure $N" | tee -a $practice.log
+    if [ $1 -ne 0 ]; then
+        echo -e "$2 is $R failure $N" | tee -a $logpath
+         exit 1
     else
-        echo -e  "$2 is $G success $N "| tee -a $practice.log
+        echo -e  "$2 is $G success $N "| tee -a $logpath
     fi
 }
 cd /root/Shell-Roboshop/
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
-dnf install mongodb-org -y  &>>$practice.log
+dnf install mongodb-org -y  &>>$logpath
 Validate $? "Installing mongodb"
 
-systemctl enable mongod &>>$practice.log
-systemctl start mongod &>>$practice.log
+systemctl enable mongod &>>$logpath
+systemctl start mongod &>>$logpath
 validate $? "enabele&start mongodb"
 
 sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mongod.conf
