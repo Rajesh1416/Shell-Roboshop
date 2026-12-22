@@ -71,7 +71,7 @@ systemctl start catalogue &>>$logpath
 validate $? "start catalogue"
 
 cp $scriptdir/mongo.repo /etc/yum.repos.d/mongo.repo
-dnf install mongodb-mongosh -y
+dnf install mongodb-mongosh -y &>>$logpath
 validate $? "install mongodb"
 
 
