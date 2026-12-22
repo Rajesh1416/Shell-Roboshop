@@ -51,7 +51,7 @@ validate $? "dowload code in temp path"
 
 cd /app 
 
-unzip /tmp/catalogue.zip &>>$logpath
+unzip -o /tmp/catalogue.zip &>>$logpath
 validate $? "code unzip"
 
 cd /app 
