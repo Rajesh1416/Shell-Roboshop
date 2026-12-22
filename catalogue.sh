@@ -36,7 +36,7 @@ validate $? "install nodejs"
 
 id roboshop &>>$logpath
 
-if [ $? -eq 0 ];then
+if [ $? -ne 0 ];then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$logpath
     validate $? "creating user"
 else
