@@ -22,7 +22,7 @@ validate(){
     fi
 }
 
-cp mongo.repo /etc/yum.repos.d/mongo.repo
+cp mongo.repo /etc/yum.repos.d/
 validate $? "Adding mongo repo"
 
 dnf install mongod -y &>>$practice.log
