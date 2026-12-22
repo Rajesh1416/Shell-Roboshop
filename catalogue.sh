@@ -34,13 +34,14 @@ dnf install nodejs -y &>>$logpath
 validate $? "install nodejs"
 
 
-id roboshop
+id roboshop &>>$logpath
 
 if [ $? -eq 0 ];then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$logpath
     validate $? "creating user"
 else
     echo "user already exists"
+fi 
 
 mkdir -p /app
 validate $? "creating app path"
