@@ -75,4 +75,4 @@ dnf install mongodb-mongosh -y &>>$logpath
 validate $? "install mongodb"
 
 
-mongosh --host rrmongo.batmanreturns.online </app/db/master-data.js
+mongosh --host rrmongo.batmanreturns.online </app/db/master-data.js &>>$logpath
