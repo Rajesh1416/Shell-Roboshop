@@ -76,3 +76,4 @@ validate $? "install mongodb"
 
 
 mongosh --host rrmongo.batmanreturns.online </app/db/master-data.js &>>$logpath
+validate $? "Adding data"
